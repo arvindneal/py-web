@@ -1,0 +1,35 @@
+{
+  // 1. Disable AI Autocomplete & Inline Suggestions (Copilot, Next Edit Suggestions, etc.)
+  "github.copilot.enable": {
+    "*": false
+  },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "github.copilot.editor.enableCodeActions": false,
+  "chat.agent.enabled": false,
+  "editor.inlineSuggest.enabled": false,
+
+  // 2. Restrict IntelliSense & Auto-Imports to Mirror Web IDEs
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.parameterHints.enabled": false,
+  "java.completion.importOrder": [],
+  "java.sources.organizeImports.starThreshold": 99,
+  "typescript.suggest.autoImports": false,
+  "javascript.suggest.autoImports": false,
+
+  // 3. Enforce Manual Syntax & Formatting Discipline
+  "editor.formatOnSave": false,
+  "editor.autoClosingBrackets": "languageDefined",
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+
+  // 4. Minimal Distraction Layout (Browser-like View)
+  "workbench.activityBar.location": "hidden",
+  "workbench.statusBar.visible": true,
+  "editor.minimap.enabled": false,
+  "breadcrumbs.enabled": false
+}
