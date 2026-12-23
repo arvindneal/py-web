@@ -1,14 +1,19 @@
 import tkinter 
 import socket
 import sys
+import ssl
 
 class URL:
     def __init__(self, url: str):
         self.url = url
         self.scheme, url = url.split("://", 1)
+        if (self.scheme == "https"):
+            self.port = 443
+        elif (self.scheme == "http"):
+            self.port = 80
         self.host, self.uri = url.split("/", 1) if "/" in url else (url, "index.html")
         self.uri = "/" + self.uri
-        assert self.scheme == "http"
+
 
     def request(self):
         s = socket.socket(
@@ -16,7 +21,10 @@ class URL:
             type = socket.SOCK_STREAM,
             proto = socket.IPPROTO_TCP,
         )
-        s.connect((self.host, 80))
+        s.connect((self.host, self.port))
+        if (self.scheme == "https"):
+            ctx = ssl.create_default_context()
+            s = ctx.wrap_socket(s, server_hostname = self.host)
         request = "GET {} HTTP/1.0\r\n".format(self.uri)
         request += "Host: {}\r\n".format(self.host)
         request +="\r\n"
@@ -25,16 +33,26 @@ class URL:
         statusline = response.readline()
         version, status, explanation = statusline.split(" ", 2)
         response_headers = {}
-        while True:
-            line = response.readline()
-            if line == "\r\n" : break
-            header, value = line.split(":", 1)
-            response_headers[header.casefold()] = value.strip()
+        if( self.scheme  == "http"):
+            while True:
+                line = response.readline()
+                if line == "\r\n" : break
+                header, value = line.split(":", 1)
+                response_headers[header.casefold()] = value.strip()
 
-        assert "transfer-encoding" not in response_headers
-        assert "transfer-encoding" not in response_headers
-        content = response.read()
-        return content
+            assert "transfer-encoding" not in response_headers
+            assert "transfer-encoding" not in response_headers
+            self.content = response.read()
+        elif (self.scheme == "https"):
+            chunks = []
+            while True:
+                data = s.recv(8192)
+                if not data:
+                    break
+                chunks.append(data)
+            self.content = b"".join(chunks)
+        return self.content
+
 
 class Browser:
     def __init__(self, url: URL):
@@ -55,7 +73,7 @@ class Browser:
                 print(c, end="")
 
 def main():
-    browser  = Browser(URL("http://example.org/index.html"))
+    browser  = Browser(URL("https://github.com/arvindneal/devenv"))
     browser.load()
 
 
