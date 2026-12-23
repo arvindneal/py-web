@@ -5,8 +5,8 @@ import sys
 class URL:
     def __init__(self, url: str):
         self.url = url
-        self.scheme, self.path = url.split("://", 1)
-        self.host, self.uri = self.path.split("/", 1) if "/" in self.path else (self.path, "index.html")
+        self.scheme, url = url.split("://", 1)
+        self.host, self.uri = url.split("/", 1) if "/" in url else (url, "index.html")
         self.uri = "/" + self.uri
         assert self.scheme == "http"
 
