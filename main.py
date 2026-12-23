@@ -13,6 +13,9 @@ class URL:
             self.port = 80
         self.host, self.uri = url.split("/", 1) if "/" in url else (url, "index.html")
         self.uri = "/" + self.uri
+        if ":" in self.host:
+            self.host, pt = self.host.split(":", 1)
+            self.port = int(pt)
 
 
     def request(self):
@@ -73,8 +76,11 @@ class Browser:
                 print(c, end="")
 
 def main():
-    browser  = Browser(URL("https://github.com/arvindneal/devenv"))
-    browser.load()
+    # url1 = URL("http://github.com/arvindneal/devenv")
+    url = URL("http://127.0.0.1:10001/arvindneal/devenv")
+    x  = Browser(url)
+    y  = Browser(url)
+    y.load()
 
 
 # 4. EXECUTION GUARD: Ensures main() only runs when executed directly
